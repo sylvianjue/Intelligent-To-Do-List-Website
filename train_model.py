@@ -43,6 +43,15 @@ def main():
     df = pd.read_csv(CSV_PATH)
     print(f"Loaded {len(df)} rows from {CSV_PATH}")
 
+    # Force plain numpy/object dtypes instead of pandas' newer Arrow-backed
+    # string dtype. Without this, the saved artifacts can only be unpickled
+    # on a machine that also has the `pyarrow` package installed — which
+    # caused "No module named 'pyarrow'" when deployed somewhere that
+    # didn't have it. Plain object dtype has no such dependency.
+    for column in df.columns:
+        if df[column].dtype == "object" or str(df[column].dtype) == "str":
+            df[column] = df[column].astype(object)
+
     # ------------------------------------------------------------
     # 2. Remove Timestamp column
     # ------------------------------------------------------------
@@ -216,6 +225,13 @@ def main():
     # ------------------------------------------------------------
     # 11. Save everything the app needs
     # ------------------------------------------------------------
+    # Re-force plain object dtype one more time — the .str.strip() /
+    # .str.lower() calls above can re-introduce pandas' Arrow-backed
+    # string dtype even after the earlier cast.
+    for column in df.columns:
+        if df[column].dtype == "object" or str(df[column].dtype) == "str":
+            df[column] = df[column].astype(object)
+
     artifacts = {
         "df": df,                      # cleaned dataframe (used for mode() fallbacks)
         "encoders": encoders,          # LabelEncoders per categorical column
