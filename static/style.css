@@ -1,0 +1,291 @@
+/* ==========================================================
+   Design tokens — iOS-inspired system colors, light + dark
+   ========================================================== */
+:root,
+html[data-theme="light"] {
+    --bg: #f2f2f7;
+    --surface: #ffffff;
+    --input-bg: #f2f2f7;
+    --text: #1c1c1e;
+    --text-secondary: #6c6c70;
+    --separator: rgba(60, 60, 67, 0.29);
+    --accent: #007aff;
+    --accent-contrast: #ffffff;
+    --danger: #ff3b30;
+    --danger-bg: #ffe9e8;
+
+    --high-bg: #ffe3e1;   --high-text: #d70015;
+    --med-bg:  #fff2d6;   --med-text:  #b25e00;
+    --low-bg:  #e2f8e6;   --low-text:  #1a7431;
+
+    --shadow-1: 0 1px 2px rgba(0, 0, 0, 0.04);
+    --shadow-2: 0 8px 24px rgba(0, 0, 0, 0.06);
+    --focus-ring: 0 0 0 3px rgba(0, 122, 255, 0.18);
+}
+
+html[data-theme="dark"] {
+    --bg: #000000;
+    --surface: #1c1c1e;
+    --input-bg: #2c2c2e;
+    --text: #f5f5f7;
+    --text-secondary: #98989d;
+    --separator: rgba(84, 84, 88, 0.65);
+    --accent: #0a84ff;
+    --accent-contrast: #ffffff;
+    --danger: #ff453a;
+    --danger-bg: rgba(255, 69, 58, 0.14);
+
+    --high-bg: rgba(255, 69, 58, 0.16);  --high-text: #ff6961;
+    --med-bg:  rgba(255, 159, 10, 0.16); --med-text:  #ffb340;
+    --low-bg:  rgba(48, 209, 88, 0.16);  --low-text:  #64d986;
+
+    --shadow-1: 0 1px 2px rgba(0, 0, 0, 0.4);
+    --shadow-2: 0 8px 24px rgba(0, 0, 0, 0.5);
+    --focus-ring: 0 0 0 3px rgba(10, 132, 255, 0.28);
+}
+
+/* ==========================================================
+   Base
+   ========================================================== */
+* { box-sizing: border-box; }
+
+html, body {
+    margin: 0;
+    padding: 0;
+    background: var(--bg);
+    color: var(--text);
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI",
+                 Roboto, Helvetica, Arial, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    transition: background .2s ease, color .2s ease;
+}
+
+.app {
+    max-width: 700px;
+    margin: 0 auto;
+    padding: 40px 20px 80px;
+}
+
+/* ==========================================================
+   Header
+   ========================================================== */
+.app-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 16px;
+    margin-bottom: 22px;
+}
+.app-title {
+    font-size: 26px;
+    font-weight: 800;
+    letter-spacing: -0.4px;
+    margin: 0 0 6px 0;
+}
+.app-subtitle {
+    font-size: 14.5px;
+    line-height: 1.45;
+    color: var(--text-secondary);
+    margin: 0;
+    max-width: 480px;
+}
+.theme-toggle-btn {
+    flex-shrink: 0;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    border: none;
+    background: var(--surface);
+    box-shadow: var(--shadow-1), var(--shadow-2);
+    font-size: 17px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: transform .15s ease;
+}
+.theme-toggle-btn:hover { transform: scale(1.06); }
+.theme-toggle-btn:active { transform: scale(0.92); }
+
+/* ==========================================================
+   Card / inputs / buttons
+   ========================================================== */
+.card {
+    background: var(--surface);
+    border-radius: 18px;
+    padding: 20px;
+    box-shadow: var(--shadow-1), var(--shadow-2);
+}
+
+.task-rows { display: flex; flex-direction: column; gap: 10px; }
+
+.task-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.task-input {
+    flex: 1;
+    min-width: 0;
+    background: var(--input-bg);
+    border: 1.5px solid transparent;
+    border-radius: 10px;
+    padding: 11px 14px;
+    font-size: 15px;
+    font-family: inherit;
+    color: var(--text);
+    outline: none;
+    transition: border-color .15s ease, box-shadow .15s ease;
+}
+.task-input::placeholder { color: var(--text-secondary); }
+.task-input:focus {
+    border-color: var(--accent);
+    box-shadow: var(--focus-ring);
+}
+
+.remove-btn {
+    flex-shrink: 0;
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    border: none;
+    background: var(--danger-bg);
+    color: var(--danger);
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: transform .12s ease, opacity .12s ease;
+}
+.remove-btn:hover { transform: scale(1.06); }
+.remove-btn:active { transform: scale(0.92); }
+.remove-btn:disabled { opacity: 0.35; cursor: not-allowed; transform: none; }
+
+.controls-row {
+    display: flex;
+    gap: 10px;
+    margin-top: 16px;
+    flex-wrap: wrap;
+}
+
+.btn {
+    border: none;
+    border-radius: 999px;
+    font-family: inherit;
+    font-weight: 600;
+    font-size: 14px;
+    padding: 11px 20px;
+    cursor: pointer;
+    transition: transform .12s ease, filter .12s ease, opacity .12s ease;
+}
+.btn:hover { filter: brightness(1.05); }
+.btn:active { transform: scale(0.97); }
+.btn:disabled { opacity: 0.6; cursor: not-allowed; transform: none; }
+
+.btn-ghost {
+    background: var(--input-bg);
+    color: var(--accent);
+}
+.btn-primary {
+    background: var(--accent);
+    color: var(--accent-contrast);
+    box-shadow: 0 6px 16px rgba(0, 122, 255, 0.28);
+}
+
+.form-message {
+    margin: 14px 2px 0 2px;
+    font-size: 13.5px;
+    font-weight: 500;
+    color: var(--danger);
+}
+
+/* ==========================================================
+   Results
+   ========================================================== */
+.results { margin-top: 20px; }
+
+.result-hero {
+    background: var(--surface);
+    border-left: 4px solid var(--accent);
+    border-radius: 14px;
+    padding: 16px 20px;
+    margin-bottom: 14px;
+    box-shadow: var(--shadow-1), var(--shadow-2);
+}
+.result-hero .eyebrow {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.6px;
+    text-transform: uppercase;
+    color: var(--text-secondary);
+    margin-bottom: 5px;
+}
+.result-hero .headline {
+    font-size: 19px;
+    font-weight: 700;
+    letter-spacing: -0.2px;
+}
+
+.task-card {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    background: var(--surface);
+    border-radius: 14px;
+    padding: 14px 16px;
+    box-shadow: var(--shadow-1), var(--shadow-2);
+    margin-bottom: 10px;
+}
+.task-rank {
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    background: var(--input-bg);
+    color: var(--text-secondary);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 12px;
+    font-weight: 700;
+    flex-shrink: 0;
+}
+.task-main { flex: 1; min-width: 0; }
+.task-name {
+    font-size: 14.5px;
+    font-weight: 600;
+    margin-bottom: 4px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+.task-meta {
+    font-size: 12px;
+    color: var(--text-secondary);
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+.priority-pill {
+    font-size: 11.5px;
+    font-weight: 700;
+    padding: 5px 12px;
+    border-radius: 999px;
+    white-space: nowrap;
+    flex-shrink: 0;
+}
+.priority-High { background: var(--high-bg); color: var(--high-text); }
+.priority-Medium { background: var(--med-bg); color: var(--med-text); }
+.priority-Low { background: var(--low-bg); color: var(--low-text); }
+
+/* ==========================================================
+   Small screens
+   ========================================================== */
+@media (max-width: 480px) {
+    .app { padding: 28px 14px 60px; }
+    .app-title { font-size: 22px; }
+    .controls-row { flex-direction: column; }
+    .controls-row .btn { width: 100%; }
+}

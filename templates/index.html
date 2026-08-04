@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Intelligent To-Do List</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<main class="app">
+  <header class="app-header">
+    <div>
+      <h1 class="app-title">Intelligent To-Do List</h1>
+      <p class="app-subtitle">Type your tasks in plain English — the AI predicts category, urgency and importance, then ranks them by priority.</p>
+    </div>
+    <button id="theme-toggle" class="theme-toggle-btn" aria-label="Toggle dark mode" type="button">🌙</button>
+  </header>
+
+  <section class="card">
+    <div id="task-rows" class="task-rows"></div>
+
+    <div class="controls-row">
+      <button id="add-task-btn" class="btn btn-ghost" type="button">+  Add another task</button>
+      <button id="prioritize-btn" class="btn btn-primary" type="button">Prioritize My Tasks</button>
+    </div>
+
+    <p id="form-message" class="form-message" hidden></p>
+  </section>
+
+  <section id="results" class="results" hidden>
+    <div id="result-hero" class="result-hero"></div>
+    <div id="result-list"></div>
+  </section>
+</main>
+
+<template id="task-row-template">
+  <div class="task-row">
+    <input type="text" class="task-input" placeholder="e.g. finish french assignment" maxlength="300">
+    <button class="remove-btn" type="button" aria-label="Remove task">✕</button>
+  </div>
+</template>
+
+<script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
