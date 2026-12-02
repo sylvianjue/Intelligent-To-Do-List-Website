@@ -8,7 +8,7 @@ function applyTheme(theme) {
     document.documentElement.setAttribute("data-theme", theme);
     themeToggleBtn.textContent = theme === "dark" ? "☀️" : "🌙";
 }
-
+//initialize the theme
 function initTheme() {
     const saved = localStorage.getItem(THEME_KEY);
     if (saved) {
